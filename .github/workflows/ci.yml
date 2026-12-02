@@ -33,3 +33,6 @@ jobs:
 
       - name: Build application
         run: npm run build --workspace=apps/web
+
+      - name: Build API
+        run: npm run build --workspace=apps/api
