@@ -1,0 +1,52 @@
+.splash { min-height: 100vh; display: grid; place-items: center; color: var(--ink-soft); }
+
+/* Auth */
+.auth { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.auth__panel {
+  display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 64px;
+  background: linear-gradient(160deg, var(--green-50) 0%, var(--blue-50) 100%);
+}
+.auth__tagline { max-width: 22ch; font-size: 2rem; line-height: 1.2; font-weight: 700; color: var(--green-700); }
+.auth__card { display: flex; align-items: center; justify-content: center; padding: 32px; }
+.form { display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 420px; }
+.form__title { font-size: 1.75rem; font-weight: 700; }
+.form__subtitle { color: var(--ink-soft); margin-top: -10px; }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form__switch { text-align: center; font-size: 0.9375rem; color: var(--ink-soft); }
+
+.nickname {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 14px 16px;
+  background: var(--green-50); border: 1.5px dashed var(--green-500); border-radius: var(--radius);
+}
+.nickname__label { width: 100%; font-size: 0.8125rem; color: var(--ink-soft); }
+.nickname__value { font-size: 1.25rem; color: var(--green-700); margin-right: auto; }
+
+/* App shell */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 32px; border-bottom: 1.5px solid var(--line);
+}
+.topbar__user { display: flex; align-items: center; gap: 16px; }
+.topbar__name { font-weight: 600; }
+.content { display: flex; flex-direction: column; gap: 24px; width: 100%; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+
+.measure-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 20px; }
+
+.consent .btn { align-self: flex-start; }
+
+.share { background: var(--green-50); border-color: var(--green-100); }
+.share .btn { align-self: flex-start; }
+.share__code { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.share__value {
+  padding: 10px 18px; background: #fff; border: 1.5px solid var(--green-500); border-radius: var(--radius);
+  font-size: 1.375rem; font-weight: 700; letter-spacing: 0.08em; color: var(--green-700);
+}
+
+@media (max-width: 800px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth__panel { padding: 32px 24px; }
+  .auth__tagline { font-size: 1.375rem; }
+  .topbar { padding: 12px 16px; }
+  .measure-grid, .form__row { grid-template-columns: 1fr; }
+  .card { padding: 20px; }
+}
