@@ -36,3 +36,6 @@ jobs:
 
       - name: Build API
         run: npm run build --workspace=apps/api
+        
+      - name: Build API Docker image
+        run: docker build -f apps/api/Dockerfile -t bodycode-api:latest .
