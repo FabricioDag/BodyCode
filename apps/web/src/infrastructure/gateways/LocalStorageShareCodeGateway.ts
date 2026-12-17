@@ -28,4 +28,9 @@ export class LocalStorageShareCodeGateway implements ShareCodeGateway {
     this.store.write(this.key(userId), shareCode);
     return shareCode;
   }
+
+  async revoke(userId: string): Promise<void> {
+    await simulateLatency(200);
+    this.store.remove(this.key(userId));
+  }
 }

@@ -14,6 +14,7 @@ import { GetConsent } from './consent/GetConsent';
 import { AcceptConsent } from './consent/AcceptConsent';
 import { GetShareCode } from './sharing/GetShareCode';
 import { GenerateShareCode } from './sharing/GenerateShareCode';
+import { RevokeShareCode } from './sharing/RevokeShareCode';
 
 export interface Gateways {
   auth: AuthGateway;
@@ -35,7 +36,8 @@ export function buildUseCases(g: Gateways) {
     getConsent: new GetConsent(g.consent),
     acceptConsent: new AcceptConsent(g.consent),
     getShareCode: new GetShareCode(g.shareCode),
-    generateShareCode: new GenerateShareCode(g.shareCode, g.consent, g.measurements),
+    generateShareCode: new GenerateShareCode(g.shareCode, g.measurements),
+    revokeShareCode: new RevokeShareCode(g.shareCode),
   };
 }
 

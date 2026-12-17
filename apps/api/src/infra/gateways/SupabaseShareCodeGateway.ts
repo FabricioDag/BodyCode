@@ -76,6 +76,7 @@ export class SupabaseShareCodeGateway implements ShareCodeGateway {
             .from('share_codes')
             .update({
                 revoked_at: new Date().toISOString(),
+                authorized_at: null,
             })
             .eq('user_id', userId)
             .is('revoked_at', null);
