@@ -17,10 +17,8 @@ app.use(cors({
     allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 
-// Middlewares globais
 app.use(express.json());
 
-// Rotas serão registradas aqui
 app.get("/health", (_req, res) => {
     res.status(200).json({
         status: "ok",

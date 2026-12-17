@@ -18,4 +18,8 @@ export class LocalStorageMeasurementsGateway implements MeasurementsGateway {
     this.store.write(this.key(userId), record);
     return record;
   }
+
+  delete(userId: string): Promise<void> {
+    throw new Error(`Method not implemented. ${userId}`);
+  }
 }
