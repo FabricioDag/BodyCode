@@ -11,11 +11,25 @@ const trustProxyHops = Number(
 
 app.set('trust proxy', trustProxyHops);
 
-app.use(cors({
+const privateCors = cors({
     origin: process.env.FRONTEND_URL || 'http://localhost:5173',
     methods: ['GET', 'PUT', 'POST', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
-}));
+});
+
+const publicCors = cors({
+    origin: '*',
+    methods: ['POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type'],
+});
+
+app.use((req, res, next) => {
+    if (req.path === '/api/shared-measurements') {
+        return publicCors(req, res, next);
+    }
+
+    return privateCors(req, res, next);
+});
 
 app.use(express.json());
 
