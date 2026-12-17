@@ -27,7 +27,9 @@ export class HttpMeasurementsGateway implements MeasurementsGateway {
         };
     }
 
-    async get(_userId: string): Promise<MeasurementRecord | null> {
+    async get(userId: string): Promise<MeasurementRecord | null> {
+        void userId;
+
         const response = await fetch(
             `${this.baseUrl}/measurements`,
             {
@@ -44,9 +46,11 @@ export class HttpMeasurementsGateway implements MeasurementsGateway {
     }
 
     async save(
-        _userId: string,
+        userId: string,
         values: Measurements
     ): Promise<MeasurementRecord> {
+        void userId;
+
         const response = await fetch(
             `${this.baseUrl}/measurements`,
             {

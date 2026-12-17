@@ -10,6 +10,7 @@ import { SaveMeasurements } from '../application/usecases/SaveMeasurements';
 
 import { SupabaseConsentGateway } from '../infra/gateways/SupabaseConsentGateway';
 import { GetConsent } from '../application/usecases/GetConsent';
+import { AcceptConsent } from '../application/usecases/AcceptConsent';
 import { ConsentController } from './controllers/ConsentController';
 
 const router = Router();
@@ -28,9 +29,11 @@ const measurementsController = new MeasurementsController(
 const consentGateway = new SupabaseConsentGateway();
 
 const getConsent = new GetConsent(consentGateway);
+const acceptConsent = new AcceptConsent(consentGateway);
 
 const consentController = new ConsentController(
-    getConsent
+    getConsent,
+    acceptConsent
 );
 
 // Measurements routes
@@ -46,10 +49,17 @@ router.put(
     measurementsController.save
 );
 
+// Consent routes
 router.get(
     '/consent',
     authMiddleware,
     consentController.get
+);
+
+router.put(
+    '/consent',
+    authMiddleware,
+    consentController.save
 );
 
 export default router;

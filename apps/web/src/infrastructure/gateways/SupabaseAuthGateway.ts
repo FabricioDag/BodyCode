@@ -3,7 +3,7 @@ import type { User as SupabaseUser } from '@supabase/supabase-js';
 import type {
     AuthGateway,
     RegisterIdentifiedInput,
-    RegisterAnonymousInput,
+    //RegisterAnonymousInput,
 } from '../../application/ports/AuthGateway';
 
 import type { User } from '../../domain/entities';
