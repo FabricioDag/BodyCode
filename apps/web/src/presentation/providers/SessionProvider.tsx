@@ -16,17 +16,39 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // useEffect(() => {
+  //   let active = true;
+  //   useCases.getCurrentUser.execute().then((u) => {
+  //     if (!active) return;
+  //     setUser(u);
+  //     setLoading(false);
+  //   });
+  //   return () => {
+  //     active = false;
+  //   };
+  // }, [useCases]);
+
+
   useEffect(() => {
     let active = true;
-    useCases.getCurrentUser.execute().then((u) => {
-      if (!active) return;
-      setUser(u);
-      setLoading(false);
-    });
+
+    useCases.getCurrentUser.execute()
+      .then((u) => {
+        if (active) setUser(u);
+      })
+      .catch((error) => {
+        console.error('Erro ao recuperar sessão:', error);
+        if (active) setUser(null);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
     return () => {
       active = false;
     };
   }, [useCases]);
+
 
   const logout = useCallback(async () => {
     await useCases.logout.execute();

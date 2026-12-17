@@ -1,0 +1,65 @@
+
+import type { MeasurementsGateway } from '../../application/ports/MeasurementsGateway';
+
+import type {
+    MeasurementRecord,
+    Measurements
+} from '../../domain/entities';
+
+import { supabase } from '../SupabaseClient';
+
+export class HttpMeasurementsGateway implements MeasurementsGateway {
+
+    private readonly baseUrl = import.meta.env.VITE_API_URL;
+
+    private async getHeaders(): Promise<HeadersInit> {
+        const { data, error } = await supabase.auth.getSession();
+
+        if (error) throw error;
+
+        if (!data.session) {
+            throw new Error('Usuário não autenticado.');
+        }
+
+        return {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${data.session.access_token}`,
+        };
+    }
+
+    async get(_userId: string): Promise<MeasurementRecord | null> {
+        const response = await fetch(
+            `${this.baseUrl}/measurements`,
+            {
+                method: 'GET',
+                headers: await this.getHeaders(),
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error('Não foi possível recuperar as medidas.');
+        }
+
+        return response.json();
+    }
+
+    async save(
+        _userId: string,
+        values: Measurements
+    ): Promise<MeasurementRecord> {
+        const response = await fetch(
+            `${this.baseUrl}/measurements`,
+            {
+                method: 'PUT',
+                headers: await this.getHeaders(),
+                body: JSON.stringify(values),
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error('Não foi possível salvar as medidas.');
+        }
+
+        return response.json();
+    }
+}

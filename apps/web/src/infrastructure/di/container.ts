@@ -4,12 +4,16 @@ import { LocalStorageAuthGateway } from '../gateways/LocalStorageAuthGateway';
 import { LocalStorageMeasurementsGateway } from '../gateways/LocalStorageMeasurementsGateway';
 import { LocalStorageConsentGateway } from '../gateways/LocalStorageConsentGateway';
 import { LocalStorageShareCodeGateway } from '../gateways/LocalStorageShareCodeGateway';
+import { SupabaseAuthGateway } from '../gateways/SupabaseAuthGateway';
+import { HttpMeasurementsGateway } from '../gateways/HttpMeasurementsGateway';
 
 export function createUseCases() {
   const store = new LocalStorageStore();
   return buildUseCases({
-    auth: new LocalStorageAuthGateway(store),
-    measurements: new LocalStorageMeasurementsGateway(store),
+    //auth: new LocalStorageAuthGateway(store),
+    auth: new SupabaseAuthGateway(),
+    //measurements: new LocalStorageMeasurementsGateway(store),
+    measurements: new HttpMeasurementsGateway(),
     consent: new LocalStorageConsentGateway(store),
     shareCode: new LocalStorageShareCodeGateway(store),
   });
