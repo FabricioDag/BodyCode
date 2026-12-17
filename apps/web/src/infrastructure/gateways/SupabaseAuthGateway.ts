@@ -82,9 +82,7 @@ export class SupabaseAuthGateway implements AuthGateway {
         if (error) throw error;
     }
 
-    async registerAnonymous(
-        _input: RegisterAnonymousInput
-    ): Promise<User> {
+    async registerAnonymous(): Promise<User> {
         throw new Error('Cadastro anônimo indisponível.');
     }
 
