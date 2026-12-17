@@ -79,4 +79,13 @@ export class SupabaseMeasurementsGateway
 
         return this.mapRecord(data);
     }
+
+    async delete(userId: string): Promise<void> {
+        const { error } = await supabase
+            .from('measurements')
+            .delete()
+            .eq('user_id', userId);
+
+        if (error) throw error;
+    }
 }

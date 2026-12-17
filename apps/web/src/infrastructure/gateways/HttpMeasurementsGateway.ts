@@ -66,4 +66,22 @@ export class HttpMeasurementsGateway implements MeasurementsGateway {
 
         return response.json();
     }
+
+    async delete(userId: string): Promise<void> {
+        void userId;
+
+        const response = await fetch(
+            `${this.baseUrl}/measurements`,
+            {
+                method: 'DELETE',
+                headers: await this.getHeaders(),
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                'Não foi possível excluir as medidas.'
+            );
+        }
+    }
 }

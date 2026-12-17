@@ -1,6 +1,6 @@
-import type { ShareCodeGateway } from '../../application/ports/ShareCodeGateway';
-import type { ShareCode } from '../../domain/entities';
-import { LocalStorageStore, simulateLatency } from '../storage/LocalStorageStore';
+import type { ShareCodeGateway } from '../../../application/ports/ShareCodeGateway';
+import type { ShareCode } from '../../../domain/entities';
+import { LocalStorageStore, simulateLatency } from '../../storage/LocalStorageStore';
 
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sem caracteres ambíguos (0/O, 1/I)
 

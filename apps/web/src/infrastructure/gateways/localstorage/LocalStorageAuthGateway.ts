@@ -1,7 +1,7 @@
-import type { AuthGateway, RegisterAnonymousInput, RegisterIdentifiedInput } from '../../application/ports/AuthGateway';
-import type { User } from '../../domain/entities';
-import { DomainError } from '../../domain/errors/DomainError';
-import { LocalStorageStore, simulateLatency } from '../storage/LocalStorageStore';
+import type { AuthGateway, RegisterAnonymousInput, RegisterIdentifiedInput } from '../../../application/ports/AuthGateway';
+import type { User } from '../../../domain/entities';
+import { DomainError } from '../../../domain/errors/DomainError';
+import { LocalStorageStore, simulateLatency } from '../../storage/LocalStorageStore';
 
 interface StoredAccount {
   user: User;

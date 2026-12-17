@@ -8,6 +8,7 @@ import { SupabaseAuthGateway } from '../gateways/SupabaseAuthGateway';
 import { HttpMeasurementsGateway } from '../gateways/HttpMeasurementsGateway';
 import { HttpConsentGateway } from '../gateways/HttpConsentGateway';
 import { HttpShareCodeGateway } from '../gateways/HttpShareCodeGateway';
+import { HttpAccountGateway } from '../gateways/HttpAccountGateway';
 
 export function createUseCases() {
   //const store = new LocalStorageStore();
@@ -20,5 +21,6 @@ export function createUseCases() {
     consent: new HttpConsentGateway(),
     //shareCode: new LocalStorageShareCodeGateway(store),
     shareCode: new HttpShareCodeGateway(),
+    account: new HttpAccountGateway(),
   });
 }

@@ -19,19 +19,16 @@ import { GetSharedMeasurements } from '../application/usecases/GetSharedMeasurem
 import { ShareCodeController } from './controllers/ShareCodeController';
 import { RevokeShareCode } from '../application/usecases/RevokeShareCode';
 
+import { SupabaseAccountGateway } from '../infra/gateways/SupabaseAccountGateway';
+import { DeleteAccount } from '../application/usecases/DeleteAccount';
+import { AccountController } from './controllers/AccountController';
+import { DeleteMeasurements } from '../application/usecases/DeleteMeasurements';
+import { sharedMeasurementsLimiter } from './middlewares/RateLimitMiddleware';
+
 const router = Router();
 
 // Dependency injection
-//
-const measurementsGateway = new SupabaseMeasurementsGateway();
-
-const getMeasurements = new GetMeasurements(measurementsGateway);
-const saveMeasurements = new SaveMeasurements(measurementsGateway);
-
-const measurementsController = new MeasurementsController(
-    getMeasurements,
-    saveMeasurements
-);
+const shareCodeGateway = new SupabaseShareCodeGateway();
 
 //
 const consentGateway = new SupabaseConsentGateway();
@@ -45,7 +42,23 @@ const consentController = new ConsentController(
 );
 
 //
-const shareCodeGateway = new SupabaseShareCodeGateway();
+const measurementsGateway = new SupabaseMeasurementsGateway();
+
+const getMeasurements = new GetMeasurements(measurementsGateway);
+const saveMeasurements = new SaveMeasurements(measurementsGateway);
+const deleteMeasurements = new DeleteMeasurements(
+    measurementsGateway,
+    shareCodeGateway
+);
+
+const measurementsController = new MeasurementsController(
+    getMeasurements,
+    saveMeasurements,
+    deleteMeasurements
+);
+
+//
+
 
 const getShareCode = new GetShareCode(
     shareCodeGateway
@@ -73,6 +86,15 @@ const shareCodeController = new ShareCodeController(
     revokeShareCode
 );
 
+//
+const accountGateway = new SupabaseAccountGateway();
+
+const deleteAccount = new DeleteAccount(accountGateway);
+
+const accountController = new AccountController(
+    deleteAccount
+);
+
 // Measurements routes
 router.get(
     '/measurements',
@@ -84,6 +106,12 @@ router.put(
     '/measurements',
     authMiddleware,
     measurementsController.save
+);
+
+router.delete(
+    '/measurements',
+    authMiddleware,
+    measurementsController.delete
 );
 
 // Consent routes
@@ -115,6 +143,7 @@ router.post(
 
 router.post(
     '/shared-measurements',
+    sharedMeasurementsLimiter,
     shareCodeController.getMeasurements
 );
 
@@ -122,6 +151,13 @@ router.delete(
     '/share-code',
     authMiddleware,
     shareCodeController.revoke
+);
+
+//Account routes
+router.delete(
+    '/account',
+    authMiddleware,
+    accountController.delete
 );
 
 console.log('Registered routes:');

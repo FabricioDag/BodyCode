@@ -38,6 +38,7 @@ export function useMeasurementsViewModel(userId: string) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -87,8 +88,36 @@ export function useMeasurementsViewModel(userId: string) {
     }
   };
 
+  const deleteAll = async () => {
+    if (deleting || saving) return;
+
+    setDeleting(true);
+    setError(null);
+
+    try {
+      await useCases.deleteMeasurements.execute(userId);
+
+      setForm({
+        bust: '',
+        chest: '',
+        waist: '',
+        hip: '',
+        thigh: '',
+        shoeSize: '',
+      });
+
+      setSavedAt(null);
+      setFieldErrors({});
+
+    } catch (err) {
+      setError(toViewError(err).message);
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   return {
     form, setValue, fieldErrors, error, loading, saving, savedAt, submit,
-    filledCount, totalCount: MEASUREMENT_FIELDS.length,
+    filledCount, totalCount: MEASUREMENT_FIELDS.length, deleting, deleteAll
   };
 }

@@ -1,9 +1,9 @@
-import type { MeasurementsGateway } from '../../application/ports/MeasurementsGateway';
-import type { MeasurementRecord, Measurements } from '../../domain/entities';
-import { LocalStorageStore, simulateLatency } from '../storage/LocalStorageStore';
+import type { MeasurementsGateway } from '../../../application/ports/MeasurementsGateway';
+import type { MeasurementRecord, Measurements } from '../../../domain/entities';
+import { LocalStorageStore, simulateLatency } from '../../storage/LocalStorageStore';
 
 export class LocalStorageMeasurementsGateway implements MeasurementsGateway {
-  constructor(private readonly store: LocalStorageStore) {}
+  constructor(private readonly store: LocalStorageStore) { }
 
   private key = (userId: string) => `bodycode:measurements:${userId}`;
 

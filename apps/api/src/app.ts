@@ -5,6 +5,12 @@ import cors from 'cors';
 
 const app = express();
 
+const trustProxyHops = Number(
+    process.env.TRUST_PROXY_HOPS ?? '0'
+);
+
+app.set('trust proxy', trustProxyHops);
+
 app.use(cors({
     origin: 'http://localhost:5173',
     methods: ['GET', 'PUT', 'POST', 'DELETE', 'OPTIONS'],

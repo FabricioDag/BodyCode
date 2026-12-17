@@ -1,9 +1,9 @@
-import type { ConsentGateway } from '../../application/ports/ConsentGateway';
-import type { Consent } from '../../domain/entities';
-import { LocalStorageStore, simulateLatency } from '../storage/LocalStorageStore';
+import type { ConsentGateway } from '../../../application/ports/ConsentGateway';
+import type { Consent } from '../../../domain/entities';
+import { LocalStorageStore, simulateLatency } from '../../storage/LocalStorageStore';
 
 export class LocalStorageConsentGateway implements ConsentGateway {
-  constructor(private readonly store: LocalStorageStore) {}
+  constructor(private readonly store: LocalStorageStore) { }
 
   private key = (userId: string) => `bodycode:consent:${userId}`;
 

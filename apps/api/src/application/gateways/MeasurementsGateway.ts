@@ -10,4 +10,6 @@ export interface MeasurementsGateway {
         userId: string,
         values: Measurements
     ): Promise<MeasurementRecord>;
+
+    delete(userId: string): Promise<void>;
 }

@@ -6,6 +6,7 @@ import { Logo } from '../components/Logo';
 import { ConsentGate } from './ConsentGate';
 import { MeasurementsForm } from './MeasurementsForm';
 import { ShareCodePanel } from './ShareCodePanel';
+import { ProfileArea } from './ProfileArea';
 
 export function MeasurementsScreen({ user }: { user: User }) {
   const { logout } = useSession();
@@ -32,6 +33,7 @@ export function MeasurementsScreen({ user }: { user: User }) {
           <>
             <MeasurementsForm userId={user.id} />
             <ShareCodePanel userId={user.id} />
+            <ProfileArea />
           </>
         )}
       </main>

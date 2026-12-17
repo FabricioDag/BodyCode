@@ -15,12 +15,16 @@ import { AcceptConsent } from './consent/AcceptConsent';
 import { GetShareCode } from './sharing/GetShareCode';
 import { GenerateShareCode } from './sharing/GenerateShareCode';
 import { RevokeShareCode } from './sharing/RevokeShareCode';
+import type { AccountGateway } from '../ports/AccountGateway';
+import { DeleteAccount } from './auth/DeleteAccount';
+import { DeleteMeasurements } from './measurements/DeleteMeasurements';
 
 export interface Gateways {
   auth: AuthGateway;
   measurements: MeasurementsGateway;
   consent: ConsentGateway;
   shareCode: ShareCodeGateway;
+  account: AccountGateway;
 }
 
 export function buildUseCases(g: Gateways) {
@@ -33,11 +37,13 @@ export function buildUseCases(g: Gateways) {
     logout: new Logout(g.auth),
     getMeasurements: new GetMeasurements(g.measurements),
     saveMeasurements: new SaveMeasurements(g.measurements, g.consent),
+    deleteMeasurements: new DeleteMeasurements(g.measurements),
     getConsent: new GetConsent(g.consent),
     acceptConsent: new AcceptConsent(g.consent),
     getShareCode: new GetShareCode(g.shareCode),
     generateShareCode: new GenerateShareCode(g.shareCode, g.measurements),
     revokeShareCode: new RevokeShareCode(g.shareCode),
+    deleteAccount: new DeleteAccount(g.account),
   };
 }
 
